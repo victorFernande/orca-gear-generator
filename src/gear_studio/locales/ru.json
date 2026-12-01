@@ -5,6 +5,7 @@
   "direction": "ltr",
   "order": 7,
   "translations": {
+    "Support this project": "Поддержать проект",
     "+ Save": "+ Сохранить",
     "0° (Spur)": "0° (Прямозубая)",
     "10-minute calibration print: two 5-tooth sectors + 2-pin center-distance base jig + 4-hole shaft gauge!": "10-минутная калибровочная печать: два сектора по 5 зубьев, шаблон межосевого расстояния с 2 штифтами и калибр вала с 4 отверстиями!",

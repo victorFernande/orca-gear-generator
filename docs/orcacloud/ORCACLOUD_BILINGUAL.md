@@ -73,3 +73,6 @@ O encaixe físico depende da calibração e do material. Revise orientação, su
 **By @VictorFernande · Free / Gratuito · MIT**
 
 [GitHub & Docs](https://github.com/victorFernande/orca-gear-generator) · [Downloads](https://github.com/victorFernande/orca-gear-generator/releases) · [Issues](https://github.com/victorFernande/orca-gear-generator/issues)
+
+
+[Support this project / Apoiar este projeto](https://buymeacoffee.com/victorfernande)

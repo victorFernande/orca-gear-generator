@@ -44,3 +44,6 @@ O encaixe depende da impressão e do material. Revise orientação, suportes e c
 **Gratuito e de código aberto, sob licença MIT.**
 
 [Código e documentação](https://github.com/victorFernande/orca-gear-generator) · [Downloads](https://github.com/victorFernande/orca-gear-generator/releases) · [Relatar problema](https://github.com/victorFernande/orca-gear-generator/issues)
+
+
+[Apoiar este projeto](https://buymeacoffee.com/victorfernande)

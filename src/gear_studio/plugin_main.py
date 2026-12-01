@@ -53,6 +53,28 @@ if "normalize_params" not in globals():
 # ---------------------------------------------------------------------------
 
 
+
+def _open_support_requested(data, notify):
+    """Open only the fixed support URL, only after an explicit link click.
+
+    Keep navigation out of the plugin WebView so its current work stays visible.
+    The host's normal audit/permission checks still apply to the browser launch.
+    """
+    try:
+        message = json.loads(data) if isinstance(data, str) else data
+    except (TypeError, ValueError):
+        return False
+    if not isinstance(message, dict) or message.get('type') != 'open_support':
+        return False
+    try:
+        import webbrowser
+        opened = bool(webbrowser.open('https://buymeacoffee.com/victorfernande', new=2))
+    except Exception:
+        opened = False
+    notify({'type': 'support_result', 'ok': opened, 'url': 'https://buymeacoffee.com/victorfernande'})
+    return True
+
+
 def _build_fallback_orca_module() -> types.ModuleType:
     """Create a lightweight stand-in when imported outside OrcaSlicer."""
     mod = types.ModuleType("orca")
@@ -1823,6 +1845,8 @@ class GearStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
             super_post(data)
 
     def on_message(self, data: Any) -> None:
+        if _open_support_requested(data, self.post_message):
+            return
         self._controller.handle_message(
             raw_data=data,
             send_fn=self.post_message,
@@ -1870,6 +1894,8 @@ class GearStudioDockCapability(orca.script.ScriptPluginCapabilityBase):
             pass
 
     def _on_panel_message(self, data: Any) -> None:
+        if _open_support_requested(data, self._post_to_panel):
+            return
         self._controller.handle_message(
             raw_data=data,
             send_fn=self._post_to_panel,

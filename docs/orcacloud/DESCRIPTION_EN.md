@@ -44,3 +44,6 @@ Fit depends on printing and material. Review orientation, supports and settings 
 **Free and open source under the MIT license.**
 
 [Source and documentation](https://github.com/victorFernande/orca-gear-generator) · [Downloads](https://github.com/victorFernande/orca-gear-generator/releases) · [Report an issue](https://github.com/victorFernande/orca-gear-generator/issues)
+
+
+[Support this project](https://buymeacoffee.com/victorfernande)

@@ -1362,6 +1362,12 @@ body[data-mode="dock"][data-dock-tab="presets"] .presets-grid {
     grid-template-columns: 300px minmax(280px, 1fr) 310px;
   }
 }
+
+/* Optional project support stays below the working controls. */
+.project-support{flex-shrink:0;margin:0;padding:3px 0 0;text-align:center;line-height:1.5}
+.project-support a{display:inline-block;padding:3px 6px;color:var(--text-muted,var(--muted,#b0bac5));font-size:11px;font-weight:400;text-decoration:none;background:none;border:0}
+.project-support a:hover{text-decoration:underline}
+.project-support a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
 </style>
 </head>
 <body data-mode="__INITIAL_MODE__" data-dock-tab="gears">
@@ -1931,7 +1937,8 @@ body[data-mode="dock"][data-dock-tab="presets"] .presets-grid {
           <button class="btn" data-action="export_stl">📐 <span data-i18n="btn_exp_stl">Exportar .STL</span></button>
           <button class="btn btn-icon" data-action="open_folder" title="Abrir Pasta de Exportação">📂</button>
         </div>
-      </footer>
+      <div class="project-support"><a href="https://buymeacoffee.com/victorfernande" target="_blank" rel="noopener noreferrer" data-i18n="Support this project" onclick="if(window.orca?.postMessage){event.preventDefault();window.orca.postMessage({type:'open_support',action:'open_support'});}else if(window.chrome?.webview?.postMessage){event.preventDefault();window.chrome.webview.postMessage({type:'open_support',action:'open_support'});}else if(window.wx?.postMessage){event.preventDefault();window.wx.postMessage(JSON.stringify({type:'open_support',action:'open_support'}));}">Apoiar este projeto</a></div>
+</footer>
     </section>
   </main>
 
@@ -1946,7 +1953,8 @@ body[data-mode="dock"][data-dock-tab="presets"] .presets-grid {
       <button class="btn" data-action="export_stl">📐 .STL</button>
       <button class="btn btn-icon" data-action="open_folder" title="Abrir Pasta">📂</button>
     </div>
-  </footer>
+  <div class="project-support"><a href="https://buymeacoffee.com/victorfernande" target="_blank" rel="noopener noreferrer" data-i18n="Support this project" onclick="if(window.orca?.postMessage){event.preventDefault();window.orca.postMessage({type:'open_support',action:'open_support'});}else if(window.chrome?.webview?.postMessage){event.preventDefault();window.chrome.webview.postMessage({type:'open_support',action:'open_support'});}else if(window.wx?.postMessage){event.preventDefault();window.wx.postMessage(JSON.stringify({type:'open_support',action:'open_support'}));}">Apoiar este projeto</a></div>
+</footer>
 </div>
 
 <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
@@ -3396,6 +3404,10 @@ body[data-mode="dock"][data-dock-tab="presets"] .presets-grid {
       }
     }
     if (!msg || typeof msg !== "object" || typeof msg.type !== "string") return;
+    if (msg.type === "support_result") {
+      if (!msg.ok) document.querySelectorAll('.project-support a').forEach(a => { a.textContent = 'https://buymeacoffee.com/victorfernande'; });
+      return;
+    }
 
     if (msg.type === "init_state") {
       if (msg.lang && !manualLanguage) state.lang = normalizeLang(msg.lang);
